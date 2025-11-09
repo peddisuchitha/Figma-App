@@ -170,17 +170,14 @@ const processes = [
         </div>
       </nav>
 
+
+
       {/* Hero Section */}
-      <section id="home" className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 relative">
-        <div class="absolute   bg-gradient-to-tr from-pink-500 to-cyan-400/40 blur-[300px] rotate-[-130.44deg] rounded-full"></div>
-
-        <div class=" bg-gradient-to-b from-purple-500 via-purple-400 to-cyan-300 blur-md rounded-full mx-auto"></div>
-
-       <div 
-        className="absolute top-1/3 right-0  pointer-events-none"
-        style={{ background: 'linear-gradient(pink, #e0c3fc 0%, #f0e6ff 25%, #e6f7ff 50%, #d4f5e9 75%, #c3fcf2 100%)' }}/>
+      <section id="home" className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 relative  min-h-screen bg-gradient-to-l from-[ rgba(218, 77, 241, 0.4)]-200/60 overflow-hidden min-h-screen bg-gradient-to-l from-pink-100 via-white "  >
+   <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-centergrid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10"/>
+         
        
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
           <div className="text-center md:text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
               Hello, I'm<br />
@@ -215,15 +212,24 @@ const processes = [
                <img  src="portrait.jpg" alt="Brooklyn Gilbert"  className="w-[536px] h-[636px] object-cover  "style={{ objectFit: 'cover',}}/>
               </div>
             </div>
-             <div className="absolute top-2/1 right-0  pointer-events-none" style={{background: 'rgba(196, 245, 253, 0.7)',filter: 'blur(100px)', transform: 'translate(30%, -30%)'}}/>
+            
           </div>
            <div className="absolute top-2/1 right-0  pointer-events-none" style={{background: 'rgba(196, 245, 253, 0.7)',filter: 'blur(100px)', transform: 'translate(30%, -30%)'}}/>
         </div>
       </section>
-    <div className="relative w-full h-[520px]  bg-white flex items-center justify-center absolute top-0 left-0 w-40 h-40  to-transparent rounded-tl-xl">
-    <div className="absolute top-0 right-0  pointer-events-none" style={{background: 'rgba(196, 245, 233, 0.7)',filter: 'blur(150px)',transform: 'translate(70%, -30%)' }}/>
+
+
+    <div className="relative w-full h-[520px]  bg-white flex items-center justify-center absolute  left-0 w-40 h-40  to-transparent rounded-tl-xl w-full py-16 md:py-24 px-4" style={{    background:
+      'linear-gradient(10deg, #decb82 0%, #f9fcfc 25%, transparent 60%)',
+  }}>
+   
+    
       <section id="about" className="flex justify-center items-center ">
-    <div className="absolute pointer-events-none" style={{bottom: '-0px',   left: '-10px',    width: '300px',  height: '80px',background: 'rgba(218, , 241, 0.2)', filter: 'blur(10px)', }}/>
+         <div
+  className="absolute top-0 right-0 w-[150px] h-full bg-gradient-to-b from-cyan-300 via-cyan-200 to-transparent blur-[250px] opacity-80 pointer-events-none z-0"
+></div>
+
+   
     <div className="w-full max-w-[1320px] bg-white rounded-2xl flex flex-col lg:flex-row justify-center items-center p-6 sm:p-10 lg:p-28 gap-10 lg:gap-[136px]" style={{ boxShadow: '0 0 64px rgba(43, 56, 76, 0.1)' }}>
 <div className="relative w-full max-w-[424px]">
   <img src="Image.png"alt="Brooklyn Gilbert" className="w-full h-auto aspect-[424/468] object-cover rounded-2xl"/>
@@ -262,7 +268,9 @@ const processes = [
         <span>Download CV</span> </a>
       </div>
     </div>
+    
   </div>
+
 </section>
 </div>
 
