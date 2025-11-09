@@ -1,0 +1,159 @@
+
+        .portfolio-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+/* 
+        .portfolio-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f0f0f0;
+        } */
+
+        /* .card-content {
+            padding: 28px;
+        }
+
+        .card-category {
+            color: #9333ea;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .case-study-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #9333ea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border: 2px solid #9333ea;
+            border-radius: 6px;
+            background: transparent;
+        }
+
+        .case-study-btn:hover {
+            background: #9333ea;
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .case-study-btn::after {
+            content: "→";
+            margin-left: 8px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .case-study-btn:hover::after {
+            margin-left: 12px;
+        }
+
+        .more-projects-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .more-projects-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .more-projects-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4);
+            background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+        }
+
+        /* Responsive Design */
+        /* @media (max-width: 768px) {
+            body {
+                padding: 40px 15px;
+            }
+
+            .portfolio-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .portfolio-header p {
+                font-size: 1rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .card-content {
+                padding: 24px; */
+            /* }
+
+            .card-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .portfolio-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .more-projects-btn {
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+        }  */
