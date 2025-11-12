@@ -1,90 +1,151 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MapPin, Mail, Phone, Facebook, Twitter, Instagram, Linkedin, Send, Lightbulb, PenTool, Code, Rocket, X,FileText, TrendingUp, Edit3, Monitor } from 'lucide-react';
+import {
+  MapPin,
+  Mail,
+  Phone,
+  Facebook,
+  Twitter,
+  Instagram,
+  Linkedin,
+  Send,
+  X,
+} from 'lucide-react';
+
+// ✅ Image Imports (from src/images folder)
+import notes from './images/notes.png';
+import growthGraph from './images/growth graph.png';
+import pencil from './images/Pencil.png';
+import computer from './images/computer.png';
+
+import b1 from './images/b1.png';
+import b2 from './images/b2.png';
+import b3 from './images/b3.jpg';
+import b4 from './images/b4.png';
+
+import pro from './images/pro.jpg';
+import img2 from './images/2.png';
+import img3 from './images/3.png';
+import img4 from './images/4.png';
+import img5 from './images/5.png';
+import img6 from './images/6.png';
+
+import portrait from './images/portrait.jpg';
+import imageAbout from './images/Image.png';
 
 export default function Portfolio() {
   const [currentPage, setCurrentPage] = useState('home');
   const [showModal, setShowModal] = useState(false);
   const [modalContent, setModalContent] = useState({ title: '', content: '' });
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-  
-  const [formData, setFormData] = useState({name: '', email: '', location: '', budget: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    location: '',
+    budget: '',
+    subject: '',
+    message: '',
+  });
   const scrollContainerRef = useRef(null);
 
-const processes = [
-  {id: 1, title: "Research",description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.",image: "notes.png",bgColor: "bg-purple-600", },
-  { id: 2, title: "Analyze",description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.",image: "growth graph.png",bgColor: "bg-purple-200/50", },
-  { id: 3, title: "Design",description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.",image: "Pencil.png",bgColor: "bg-purple-200/50",},
-  { id: 4, title: "Launch",description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.",image: "computer.png",bgColor: "bg-purple-200/50",},
-];
-
- 
-    const cards = [
-   { id: 1, title: '22 Oct, 2020/246 ', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'b1.png'},
-    { id: 2, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu',image: 'b2.png' },
-    { id: 3, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'b3.jpg'},
-    { id: 4, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'b4.png'},
-    { id: 5, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'b1.png'},
-    { id: 6, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu',image: 'b2.png' },
-    { id: 7, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=400'},
-    { id: 8, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu',image: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=400' },
-   { id: 9, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu',image: 'b2.png' },
-    { id: 10, title: 'Card 3', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu' ,image: 'b3.jpg'},
-    { id: 11, title: 'Card 4', description: 'Description for card 4' ,image: 'b4.png'},
-    { id: 12, title: 'Card 5', description: 'Description for card 5' ,image: 'b1.png'},
-  
-  ];
-   const totalPages = 2; // 2 pages of 4 cards each
-
-  const scrollToPage = (pageIndex) => {
-    if (scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      const scrollAmount = container.scrollWidth / totalPages * pageIndex;
-      container.scrollTo({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-      setCurrentPage(pageIndex);
-    }
-  };
-   const scrollToSection = (sectionId) => {
-    setCurrentPage(sectionId);
-    setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 100);
-  };
-
-  const testimonials = [
-    { name: 'Esther Howard', position: 'CEO, TechCorp', text: 'Nulla efficitur nisl sit amet velit malesuada dapibus. Duis mollis felis turpis, nec semper odio convallis at. Curabitur imperdiet semper arcu, a finibus arcu suscipit in. Donec quis placerat nibh. Maecenas est purus, eleifend ac cursus sed, tincidunt ut sapien.Morbi ornare elit at libero suscipit porta.' },
-    { name: 'Sarah Johnson', position: 'Marketing Director, StartupXYZ', text: 'Brooklyn transformed our digital presence completely. Professional, creative, and results-driven.' },
-    { name: 'Michael Chen', position: 'Founder, DesignHub', text: 'Exceptional work quality and timely delivery. Would highly recommend for any design project.' }
-  ];
- const clients = [
-    { name: 'Google', logo: 'Google' },
-    { name: 'Dribbble', logo: 'dribbble' },
-    { name: 'LinkedIn', logo: 'Linked in' },
-    { name: 'Amazon', logo: 'amazon' },
-    { name: 'Medium', logo: 'Medium' },
-    { name: 'Spotify', logo: 'Spotify' }
+  // ✅ Process Cards
+  const processes = [
+    {
+      id: 1,
+      title: 'Research',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.',
+      image: notes,
+      bgColor: 'bg-purple-600',
+    },
+    {
+      id: 2,
+      title: 'Analyze',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.',
+      image: growthGraph,
+      bgColor: 'bg-purple-200/50',
+    },
+    {
+      id: 3,
+      title: 'Design',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.',
+      image: pencil,
+      bgColor: 'bg-purple-200/50',
+    },
+    {
+      id: 4,
+      title: 'Launch',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla purus arcu.',
+      image: computer,
+      bgColor: 'bg-purple-200/50',
+    },
   ];
 
-  const services = [
-    { title: 'UI/UX Design', description: 'Creating intuitive and beautiful user interfaces that engage and delight users while maintaining functionality.' },
-    { title: 'Web Development', description: 'Building responsive, fast, and secure websites using modern technologies and best practices.' },
-    { title: 'Mobile App Design', description: 'Designing seamless mobile experiences that work perfectly across all devices and platforms.' }
+  // ✅ Blog Cards
+  const cards = [
+    { id: 1, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b1 },
+    { id: 2, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b2 },
+    { id: 3, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b3 },
+    { id: 4, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b4 },
+    { id: 5, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b1 },
+    { id: 6, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b2 },
+    { id: 7, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b3 },
+    { id: 8, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b4 },
+    { id: 9, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b2 },
+    { id: 10, title: '22 Oct, 2020/246', description: 'Lorem ipsum dolor sit consea. Nulla purus arcu', image: b3 },
   ];
 
+  const totalPages = 2;
+
+  // ✅ Portfolio Items
   const portfolioItems = [
-    { id: 1, image: 'pro.jpg', title: 'Product Admin Dashboard', category: 'UI-UX DESIGN' },
-    { id: 2, image: '2.png', title: 'E-Commerce Platform', category: 'UI-UX DESIGN' },
-    { id: 3, image: '3.png', title: 'Mobile Banking App', category: 'UI-UX DESIGN' },
-    { id: 4, image: '4.png', title: 'Social Media Dashboard', category: 'UI-UX DESIGN' },
-    { id: 5, image: '5.png', title: 'Analytics Platform', category: 'UI-UX DESIGN' },
-    { id: 6, image: '6.png', title: 'Healthcare Portal', category: 'UI-UX DESIGN' }
+    { id: 1, image: pro, title: 'Product Admin Dashboard', category: 'UI-UX DESIGN' },
+    { id: 2, image: img2, title: 'E-Commerce Platform', category: 'UI-UX DESIGN' },
+    { id: 3, image: img3, title: 'Mobile Banking App', category: 'UI-UX DESIGN' },
+    { id: 4, image: img4, title: 'Social Media Dashboard', category: 'UI-UX DESIGN' },
+    { id: 5, image: img5, title: 'Analytics Platform', category: 'UI-UX DESIGN' },
+    { id: 6, image: img6, title: 'Healthcare Portal', category: 'UI-UX DESIGN' },
   ];
 
+  // ✅ Testimonials
+  const testimonials = [
+    {
+      name: 'Esther Howard',
+      position: 'CEO, TechCorp',
+      text: 'Nulla efficitur nisl sit amet velit malesuada dapibus. Duis mollis felis turpis...',
+    },
+    {
+      name: 'Sarah Johnson',
+      position: 'Marketing Director, StartupXYZ',
+      text: 'Brooklyn transformed our digital presence completely. Professional, creative, and results-driven.',
+    },
+    {
+      name: 'Michael Chen',
+      position: 'Founder, DesignHub',
+      text: 'Exceptional work quality and timely delivery. Would highly recommend for any design project.',
+    },
+  ];
+
+  // ✅ Clients
+  const clients = [
+    { name: 'Google', logo: 'Google' },
+    { name: 'Dribbble', logo: 'Dribbble' },
+    { name: 'LinkedIn', logo: 'LinkedIn' },
+    { name: 'Amazon', logo: 'Amazon' },
+    { name: 'Medium', logo: 'Medium' },
+    { name: 'Spotify', logo: 'Spotify' },
+  ];
+
+  // ✅ Services
+  const services = [
+    { title: 'UI/UX Design', description: 'Creating intuitive and beautiful user interfaces that engage and delight users.' },
+    { title: 'Web Development', description: 'Building responsive, fast, and secure websites using modern technologies.' },
+    { title: 'Mobile App Design', description: 'Designing seamless mobile experiences that work perfectly across all devices.' },
+  ];
+
+  // ✅ Auto-slide Testimonials
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
@@ -92,39 +153,31 @@ const processes = [
     return () => clearInterval(interval);
   }, []);
 
- 
-  const handleInputChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  // ✅ Input handler
+  const handleInputChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
+  // ✅ Submit handler
   const handleSubmit = () => {
     setModalContent({
       title: 'Success!',
-      content: 'Your message has been successfully submitted. We will get back to you soon!'
+      content: 'Your message has been successfully submitted. We will get back to you soon!',
     });
     setShowModal(true);
     setFormData({ name: '', email: '', location: '', budget: '', subject: '', message: '' });
   };
-//////////////////////////////////////////////////
-  const openProcessModal = (process) => {
-    setModalContent({
-      title: `${process.id}. ${process.title}`,
-      content: process.description
-    });
-    setShowModal(true);
+
+  // ✅ Scroll to section
+  const scrollToSection = (id) => {
+    setCurrentPage(id);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
   };
 
-  const openCaseStudy = (item) => {
-    setModalContent({title: item.title,
-      content: `This project involved comprehensive research, innovative design solutions, and modern development practices. The result was a user-friendly platform that increased engagement by 150% and improved conversion rates significantly. Technologies used: React, Node.js, MongoDB, and modern design tools.`
-    });
-    setShowModal(true);
-  };
-
-
- const Modal = ({ show, onClose, title, content }) => {
+  // ✅ Modal
+  const Modal = ({ show, onClose, title, content }) => {
     if (!show) return null;
-    
     return (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 relative animate-fadeIn">
@@ -140,7 +193,6 @@ const processes = [
       </div>
     );
   };
-
   return (
     <div className="min-h-screen bg-gradient-to-br">
       <Modal show={showModal} onClose={() => setShowModal(false)} title={modalContent.title} content={modalContent.content} />
@@ -209,7 +261,7 @@ const processes = [
             <div className="relative">
               <div className="absolute inset-0  rounded-3xl transform "></div>
               <div>
-               <img  src="portrait.jpg" alt="Brooklyn Gilbert"  className="w-[536px] h-[636px] object-cover  "style={{ objectFit: 'cover',}}/>
+               <img  src={portrait} alt="Brooklyn Gilbert"  className="w-[536px] h-[636px] object-cover  "style={{ objectFit: 'cover',}}/>
               </div>
             </div>
             
@@ -232,7 +284,7 @@ const processes = [
    
     <div className="w-full max-w-[1320px] bg-white rounded-2xl flex flex-col lg:flex-row justify-center items-center p-6 sm:p-10 lg:p-28 gap-10 lg:gap-[136px]" style={{ boxShadow: '0 0 64px rgba(43, 56, 76, 0.1)' }}>
 <div className="relative w-full max-w-[424px]">
-  <img src="Image.png"alt="Brooklyn Gilbert" className="w-full h-auto aspect-[424/468] object-cover rounded-2xl"/>
+  <img src={imageAbout} alt="Brooklyn Gilbert" className="w-full h-auto aspect-[424/468] object-cover rounded-2xl"/>
 <div className="absolute left-1/2 transform -translate-x-1/2 -bottom-8 sm:-bottom-9  w-[200px] sm:w-[240px] md:w-[264px] h-[56px] sm:h-[64px] bg-white flex justify-center items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-xl"
       style={{ boxShadow: '0px 12px 64px rgba(28, 25, 25, 0.12)' }}
       >
